@@ -13,7 +13,7 @@ python -m unittest discover -s .github/tests -v
 ```
 
 The baseline contains 314 unit cases and 11 component-contract cases. The helper
-suite has 19 cases, including one intentional skip for a pytest-only helper
+suite has 24 cases, including one intentional skip for a pytest-only helper
 scenario. The project suites themselves use unittest. Empty, incomplete or duplicate
 collection must fail. Transport tests require permission to bind local sockets.
 
@@ -80,6 +80,22 @@ The Debian workflow builds a Debian 12 / amd64 package, checks a clean installed
 runtime, then uses disposable privileged containers with systemd as PID 1 to
 exercise service management and interrupted lifecycle recovery. Read the workflow
 before running it: it requires Docker, package-build dependencies and network access.
+
+## Packaged runtime consistency
+
+Docker and Debian builds use `requirements-packaged.txt` for their shared
+Certbot, HTTP-01 adapter, ACME connector and Auton client versions. Update this
+file once when qualifying a dependency change. The Docker-only Auton daemon
+remains separately pinned in the Dockerfile.
+
+Both packaging workflows run `.github/scripts/check-packaged-dependencies.py`
+against the installed artifact, in addition to `pip check`. A missing tool,
+version mismatch, empty list or non-exact pin fails validation. The build source
+uses explicit Docker COPY inputs so repository instructions, tests and local
+files do not enter the wheel build context inside the image.
+
+This source alignment does not republish existing versions or establish live
+host acceptance; publication still follows the release qualification procedure.
 
 ## What these checks do not prove
 

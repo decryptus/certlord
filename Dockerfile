@@ -1,8 +1,11 @@
 FROM python:3.12-slim-bookworm AS build
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential libcurl4-openssl-dev libssl-dev && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-COPY . .
-RUN python -m pip wheel --wheel-dir /wheels '.[textual]' 'certbot==5.8.0' 'certbot-httpreq==0.0.25' 'acme-http-connector==0.2.2' 'auton==1.3.7' 'autond==1.3.7'
+COPY setup.py setup.cfg setup.yml pyproject.toml MANIFEST.in README.md LICENSE VERSION RELEASE requirements.txt requirements-packaged.txt ./
+COPY certlord/ certlord/
+COPY bin/ bin/
+COPY etc/ etc/
+RUN python -m pip wheel --wheel-dir /wheels '.[textual]' -r requirements-packaged.txt 'autond==1.3.7'
 
 FROM python:3.12-slim-bookworm
 ARG VERSION=1.3.5

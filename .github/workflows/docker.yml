@@ -40,7 +40,12 @@ jobs:
       - name: Start installed stack and verify restart persistence
         run: sh docker/smoke.sh
       - name: Installed image dependency check
-        run: docker compose exec -T certlord python -m pip check
+        run: |
+          docker compose exec -T certlord python -m pip check
+          docker run --rm --entrypoint python \
+            -v "$PWD/.github/scripts:/checks:ro" \
+            -v "$PWD/requirements-packaged.txt:/pins.txt:ro" \
+            "$CERTLORD_IMAGE" /checks/check-packaged-dependencies.py /pins.txt
       - name: Sanitized service state
         if: always()
         run: |
