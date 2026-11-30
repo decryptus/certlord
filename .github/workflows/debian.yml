@@ -30,6 +30,7 @@ jobs:
           /opt/venvs/certlord/bin/python -X faulthandler -c 'import sys; print(sys.version, flush=True); import pycurl; print("pycurl imported", flush=True); import cryptography; print("cryptography imported", flush=True)'
           PYTHONFAULTHANDLER=1 /usr/bin/certlord --help
           /opt/venvs/certlord/bin/python -m pip check
+          /opt/venvs/certlord/bin/python .github/scripts/check-packaged-dependencies.py requirements-packaged.txt
           /usr/bin/python3 -I -c 'import importlib.util; assert importlib.util.find_spec("certlord") is None'
           test ! -e /etc/certlord/certlord.yml
           test ! -e /etc/systemd/system/multi-user.target.wants/certlord.service

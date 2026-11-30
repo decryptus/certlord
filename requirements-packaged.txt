@@ -1,0 +1,5 @@
+# Shared runtime tools bundled in Docker and Debian packages.
+certbot==5.10.0
+certbot-httpreq==0.0.25
+acme-http-connector==0.2.2
+auton==1.3.7
