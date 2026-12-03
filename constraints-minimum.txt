@@ -1,12 +1,12 @@
 # Tested direct-dependency baseline; transitive dependencies remain resolved by pip.
-certbot-httpreq==0.0.24
+certbot-httpreq==0.0.25
 dnspython==2.9.2
-dwho==0.3.69
-httpdis==0.7.1
+dwho==0.3.70
+httpdis==0.7.2
 hvac==2.4.0
 pycurl==7.49.0
 pyOpenSSL==26.4.0
-PyYAML==6.0.3
+PyYAML==6.0.4
 requests==2.34.2
 six==1.17.0
 sonicprobe==0.3.66
