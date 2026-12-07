@@ -1,9 +1,7 @@
 name: lifecycle acceptance
 on:
+  # Push and pull_request runs come from pypi.yml, which calls this workflow.
   workflow_call:
-  pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

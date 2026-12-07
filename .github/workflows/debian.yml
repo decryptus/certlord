@@ -1,7 +1,7 @@
 name: Debian packaging
 on:
+  # Push and pull_request runs come from pypi.yml, which calls this workflow.
   workflow_call:
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
