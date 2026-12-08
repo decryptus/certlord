@@ -22,6 +22,15 @@ updates:
         update-types: [minor, patch]
       pip-major:
         update-types: [major]
+  - package-ecosystem: pip
+    directory: /scripts
+    schedule:
+      interval: weekly
+    groups:
+      pip-minor-patch:
+        update-types: [minor, patch]
+      pip-major:
+        update-types: [major]
   - package-ecosystem: docker
     directory: /
     schedule:
