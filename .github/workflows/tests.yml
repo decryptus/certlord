@@ -1,11 +1,13 @@
 name: Tests
 on:
+  # Push and pull_request runs come from pypi.yml, which calls this workflow.
   workflow_call:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-tests-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   cloudfront-contract:
     runs-on: ubuntu-latest

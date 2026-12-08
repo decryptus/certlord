@@ -1,12 +1,13 @@
 name: lifecycle acceptance
 on:
+  # Push and pull_request runs come from pypi.yml, which calls this workflow.
   workflow_call:
-  pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-lifecycle-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   lifecycle:
     runs-on: ubuntu-latest
@@ -16,6 +17,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-packaged.txt
+            .github/workflows/lifecycle.yml
       - name: Install runtime and pinned external clients
         run: |
           sudo apt-get update -qq
