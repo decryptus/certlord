@@ -1,6 +1,6 @@
 # CertLord roadmap
 
-Updated: 2026-11-25. Published stable release: 1.3.5.
+Updated: 2026-12-07. Published stable release: 1.3.5.
 
 ## Delivered — 1.3.2 to 1.3.5
 
@@ -20,7 +20,8 @@ Updated: 2026-11-25. Published stable release: 1.3.5.
 
 All four versions are published on PyPI with GitHub releases; see the
 [release notes](docs/release-notes.md). The public Atraxis installation guides
-still referenced 1.3.3 on 2026-11-23 and need to follow 1.3.5; atraxis.io shows 1.3.5.
+([English](https://atraxis.io/certlord.html), [French](https://atraxis.io/certlord-fr.html))
+show 1.3.5.
 Live AWS/CloudFront qualification remains pending.
 
 ## Delivered — 1.3.1
