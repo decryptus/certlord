@@ -20,7 +20,8 @@ permissions:
   contents: read
 concurrency:
   group: docker-${{ github.ref }}
-  cancel-in-progress: false
+  # Cancel only superseded pull request runs; pushes, tags and releases are never cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   compose:
     strategy:
