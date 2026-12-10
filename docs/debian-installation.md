@@ -128,7 +128,9 @@ removal of historical permissions is supplied by the new package.
 
 ## Optional confirmed Auton job tracking
 
-The isolated package includes Auton 1.2.1. After configuring the single Auton
+The isolated package built from this source includes the Auton client pinned in
+`requirements-packaged.txt` (currently 1.3.7; the published 1.3.5 package
+includes 1.2.1). After configuring the single Auton
 origin/endpoint and credentials, set `modules.ssl_certs.auton.receipt_mode: true`
 if you require a confirmed remote job identity stored with a successful deployment.
 Only `--http-timeout` and `--delay` overrides are accepted in this mode; see
