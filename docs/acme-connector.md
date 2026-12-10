@@ -104,7 +104,7 @@ including subprocess deadlines and shutdown, is recorded in [testing](testing.md
 
 The `Lifecycle acceptance` workflow exercises installed packages with
 real loopback HTTP, disposable Redis and Vault, Pebble 2.10.1 HTTP-01 validation,
-Certbot 5.8.0 and Auton 1.2.0. The Vault helper connects directly to Vault; no additional storage service is
+Certbot 5.8.0 and Auton/autond 1.3.7. The Vault helper connects directly to Vault; no additional storage service is
 introduced.
 
 The harness explicitly runs production worker cycles in bounded subprocesses.

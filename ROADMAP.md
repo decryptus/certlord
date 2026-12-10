@@ -1,6 +1,18 @@
 # CertLord roadmap
 
-Updated: 2026-12-07. Published stable release: 1.3.5.
+Updated: 2026-12-10. Published stable release: 1.3.5.
+
+## Implemented on main — not yet released
+
+- Docker and Debian builds share `requirements-packaged.txt` (Certbot 5.10.0,
+  certbot-httpreq 0.0.25, acme-http-connector 0.2.2, Auton client 1.3.7) and
+  verify the installed artifact against it ([PR #77](https://github.com/decryptus/certlord/pull/77)).
+  The published 1.3.5 Debian package still bundles Auton 1.2.1.
+- Tested minimum baseline raised to DWho 0.3.70, HTTPdis 0.7.2, pyOpenSSL 26.5.1
+  and PyYAML 6.0.4 ([PR #82](https://github.com/decryptus/certlord/pull/82),
+  [PR #83](https://github.com/decryptus/certlord/pull/83)).
+- No release, image or website update is implied; publication follows the
+  normal release qualification.
 
 ## Delivered — 1.3.2 to 1.3.5
 
