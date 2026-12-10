@@ -9,7 +9,8 @@ permissions:
   contents: read
 concurrency:
   group: publish-${{ github.ref }}
-  cancel-in-progress: false
+  # Cancel only superseded pull request runs; pushes, tags and releases are never cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   tests:
     uses: ./.github/workflows/tests.yml
