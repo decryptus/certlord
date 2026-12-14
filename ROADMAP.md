@@ -1,6 +1,6 @@
 # CertLord roadmap
 
-Updated: 2026-12-10. Published stable release: 1.3.5.
+Updated: 2026-12-14. Published stable release: 1.3.5.
 
 ## Implemented on main — not yet released
 
@@ -11,6 +11,8 @@ Updated: 2026-12-10. Published stable release: 1.3.5.
 - Tested minimum baseline raised to DWho 0.3.70, HTTPdis 0.7.2, pyOpenSSL 26.5.1
   and PyYAML 6.0.4 ([PR #82](https://github.com/decryptus/certlord/pull/82),
   [PR #83](https://github.com/decryptus/certlord/pull/83)).
+- Sonicprobe requirement and tested minimum raised to 0.3.67 (stable SQLite
+  compatibility fix); the published 1.3.5 package requires Sonicprobe 0.3.66 or later.
 - No release, image or website update is implied; publication follows the
   normal release qualification.
 
