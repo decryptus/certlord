@@ -32,6 +32,22 @@ jobs:
       - run: python -m build
       - run: python -m twine check --strict dist/*
       - run: python .github/scripts/check-release.py
+      - name: Inventory and checksum release distributions
+        run: |
+          tar -tzf dist/*.tar.gz
+          unzip -l dist/*.whl
+          sha256sum dist/*
+      - name: Qualify the exact release wheel outside the checkout
+        run: |
+          python -m pip install -c constraints-minimum.txt dist/*.whl
+          python -m pip check
+          suite_dir=$(mktemp -d)
+          cp -R tests etc "$suite_dir/"
+          cd "$suite_dir"
+          certlord --help
+          python "$GITHUB_WORKSPACE/.github/scripts/check-test-collection.py" --runner unittest tests tests/contracts
+          python -m unittest discover -s tests -v
+          python -m unittest discover -s tests/contracts -v
       - uses: actions/upload-artifact@v7
         with:
           name: release-distributions

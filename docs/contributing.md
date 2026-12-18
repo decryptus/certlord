@@ -82,7 +82,7 @@ On Linux with Python 3.11/3.12 and DejaVu Sans Mono installed:
 ```sh
 python -m venv .venv-docs
 . .venv-docs/bin/activate
-python -m pip install 'certlord==1.3.5' -r scripts/requirements-docs.txt
+python -m pip install 'certlord==1.3.6' -r scripts/requirements-docs.txt
 python scripts/capture_docs.py --installed
 ```
 
@@ -115,6 +115,13 @@ configured in another repository are not inherited. Stable release publication o
 the Docker workflow's explicit `publish` input on main enables publication after
 both architecture checks succeed. Initial image publication for an existing tag
 uses that manual workflow; never move an existing source release tag.
+The Compose jobs retain the tested platform images with archive checksums,
+image IDs, architecture and version metadata. The verification job reloads both
+archives without registry writes. Stable publication promotes those same images,
+checks the registry config digests and constructs the two-platform manifest;
+it does not rebuild after the smoke tests or overwrite an existing stable tag.
+The release build also runs regression suites against the exact wheel uploaded
+for publication and records the distribution SHA-256 checksums.
 
 Keep image/version references, Compose templates and the user installation guide
 aligned. Base image tags and transitive Python dependencies are not fully locked;

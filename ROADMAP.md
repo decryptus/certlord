@@ -1,6 +1,15 @@
 # CertLord roadmap
 
-Updated: 2026-12-07. Published stable release: 1.3.5.
+Updated: 2026-12-18. Published stable release at preparation: 1.3.5.
+
+## Prepared — 1.3.6
+
+- Align the DWho, HTTPdis, Sonicprobe and Certbot HTTP adapter dependency floors
+  with the tested baseline, including the Textual extra.
+- Share the bundled Certbot, HTTP adapter, ACME connector and Auton client
+  versions between Docker and Debian; Auton client and daemon remain 1.3.7.
+- Complete the release checks and verify the published package, image and
+  bilingual installation guides before recording delivery.
 
 ## Delivered — 1.3.2 to 1.3.5
 
