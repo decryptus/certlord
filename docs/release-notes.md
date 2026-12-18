@@ -1,3 +1,21 @@
+# CertLord 1.3.6
+
+Maintenance release: minimum shared dependency versions now match the tested
+baseline, including DWho 0.3.70 (also for Textual), HTTPdis 0.7.2 and Sonicprobe
+0.3.67. HTTPdis 0.8.0 remains compatible; its optional OAuth support does not
+change CertLord's configured authentication.
+
+Docker and Debian installations share the packaged Certbot 5.10.0,
+certbot-httpreq 0.0.25, ACME HTTP Connector 0.2.2 and Auton client 1.3.7
+versions. The Compose Auton daemon remains at 1.3.7. Existing configuration
+and persistent state formats do not change. Live AWS/CloudFront qualification
+remains pending.
+
+Install `certlord==1.3.6` or use the matching
+`decryptus/certlord:1.3.6` Compose files. See the
+[upgrade guide](../MIGRATION.md) before replacing a service. Publication does
+not restart or upgrade any existing installation automatically.
+
 # CertLord 1.3.5
 
 Packaging-only release, with no change to CertLord's behavior or configuration.

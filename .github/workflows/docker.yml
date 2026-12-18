@@ -46,6 +46,26 @@ jobs:
             -v "$PWD/.github/scripts:/checks:ro" \
             -v "$PWD/requirements-packaged.txt:/pins.txt:ro" \
             "$CERTLORD_IMAGE" /checks/check-packaged-dependencies.py /pins.txt
+      - name: Inventory and preserve the tested image
+        shell: bash
+        run: |
+          docker run --rm --entrypoint python "$CERTLORD_IMAGE" -m pip show -f certlord
+          docker run --rm --entrypoint find "$CERTLORD_IMAGE" /opt/certlord-docker -type f
+          mkdir -p "$RUNNER_TEMP/tested-image"
+          docker image inspect --format '{{.Id}}' "$CERTLORD_IMAGE" > "$RUNNER_TEMP/tested-image/image-id"
+          docker image inspect --format '{{.Architecture}}' "$CERTLORD_IMAGE" > "$RUNNER_TEMP/tested-image/architecture"
+          docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.version"}}' "$CERTLORD_IMAGE" > "$RUNNER_TEMP/tested-image/version"
+          test "$(cat "$RUNNER_TEMP/tested-image/version")" = "$(cat VERSION)"
+          docker save "$CERTLORD_IMAGE" | gzip -1 > "$RUNNER_TEMP/tested-image/image.tar.gz"
+          cd "$RUNNER_TEMP/tested-image"
+          sha256sum image.tar.gz | tee SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tested-image-${{ matrix.runner }}
+          path: ${{ runner.temp }}/tested-image/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
       - name: Sanitized service state
         if: always()
         run: |
@@ -54,8 +74,20 @@ jobs:
       - name: Remove disposable stack
         if: always()
         run: docker compose down -v --remove-orphans
-  publish:
+  verify-images:
     needs: compose
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: tested-image-*
+          path: ${{ runner.temp }}/tested-images
+      - name: Verify packageable images without registry writes
+        run: VERSION="$(cat VERSION)" bash .github/scripts/publish-tested-images.sh "$RUNNER_TEMP/tested-images" verify-only
+  publish:
+    needs: verify-images
     if: >-
       github.repository == 'decryptus/certlord' &&
       (((github.event_name == 'workflow_dispatch' || github.event_name == 'push') && inputs.publish && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))) ||
@@ -70,21 +102,19 @@ jobs:
           version=$(cat VERSION)
           python -c 'import re; from pathlib import Path; assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", Path("VERSION").read_text().strip())'
           echo "version=$version" >> "$GITHUB_OUTPUT"
-      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: tested-image-*
+          path: ${{ runner.temp }}/tested-images
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           username: decryptus
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
-        with:
-          context: .
-          platforms: linux/amd64,linux/arm64
-          push: true
-          build-args: VERSION=${{ steps.version.outputs.version }}
-          tags: |
-            decryptus/certlord:${{ steps.version.outputs.version }}
-            decryptus/certlord:latest
+      - name: Publish the exact tested platform images
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: bash .github/scripts/publish-tested-images.sh "$RUNNER_TEMP/tested-images" publish
       - name: Render registry documentation
         run: |
           python3 - <<'PY'

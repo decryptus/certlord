@@ -8,7 +8,7 @@ COPY etc/ etc/
 RUN python -m pip wheel --wheel-dir /wheels '.[textual]' -r requirements-packaged.txt 'autond==1.3.7'
 
 FROM python:3.12-slim-bookworm
-ARG VERSION=1.3.5
+ARG VERSION=1.3.6
 LABEL org.opencontainers.image.title="CertLord" \
       org.opencontainers.image.description="TLS certificate lifecycle automation with ACME, Vault storage and Auton deployment." \
       org.opencontainers.image.source="https://github.com/decryptus/certlord" \
