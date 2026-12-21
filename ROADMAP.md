@@ -1,6 +1,27 @@
 # CertLord roadmap
 
-Updated: 2026-12-07. Published stable release: 1.3.5.
+Updated: 2026-12-18. Published stable release: 1.3.6.
+
+## Delivered — 1.3.6
+
+- [Release PR #91](https://github.com/decryptus/certlord/pull/91) aligned the
+  DWho 0.3.70, HTTPdis 0.7.2, Sonicprobe 0.3.67 and Certbot HTTP adapter 0.0.25
+  dependency floors with the tested baseline, including the Textual extra.
+  HTTPdis 0.8.0 remains compatible.
+- Docker and Debian share the bundled Certbot, HTTP adapter, ACME connector and
+  Auton client versions; the Auton client and daemon remain at 1.3.7.
+- [PyPI 1.3.6](https://pypi.org/project/certlord/1.3.6/) and
+  [GitHub v1.3.6](https://github.com/decryptus/certlord/releases/tag/v1.3.6)
+  are published. The downloaded distributions match the CI and GitHub SHA-256
+  digests. Tests against the exact release wheel and installed integrations passed.
+- Docker Hub `decryptus/certlord:1.3.6` and `latest` matched manifest
+  `sha256:90df02d2c70729cffa7c2cee390dbaa89b1fdd535609e94e1aafc95e6dfe100d`
+  at publication, with both qualified Linux amd64/arm64 platform images.
+  The registry description matches the tagged source.
+- The bilingual installation guide update is tracked in
+  [website PR #63](https://github.com/decryptus/atraxis-site/pull/63).
+  No live CertLord service deployment was performed. Live AWS/CloudFront
+  qualification remains pending.
 
 ## Delivered — 1.3.2 to 1.3.5
 

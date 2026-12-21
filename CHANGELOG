@@ -1,3 +1,12 @@
+certlord (1.3.6) stable; urgency=low
+
+  * Align minimum shared dependencies with the tested baseline (DWho 0.3.70,
+    HTTPdis 0.7.2, Sonicprobe 0.3.67 and certbot-httpreq 0.0.25).
+  * Align the Textual extra and the bundled Docker/Debian client versions.
+  * Keep HTTPdis 0.8.0 compatibility and existing Auton configuration.
+
+ -- Adrien Delle Cave <pypi@doowan.net>  Fri, 18 Dec 2026 09:30:00 +0800
+
 certlord (1.3.5) stable; urgency=low
 
   * Ship only build and runtime files in the source distribution.
