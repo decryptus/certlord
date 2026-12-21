@@ -5,8 +5,8 @@ CertLord keeps Certbot as the ACME client. The `certbot-httpreq` adapter uses
 callbacks. The existing plugin names remain `certbot-httpreq:auth` and
 `certbot-httpreq:installer`; the core alone does not replace the Certbot plugin.
 
-The current lifecycle check uses adapter 0.0.24, core 0.2.1 and Certbot 5.8.0.
-CertLord now requires adapter 0.0.24 or newer. This tested combination is not a
+The current lifecycle check uses adapter 0.0.25, core 0.2.2 and Certbot 5.8.0.
+CertLord now requires adapter 0.0.25 or newer. This tested combination is not a
 compatibility claim for every dependency version allowed by inherited metadata.
 
 ## Separate plugin configuration
