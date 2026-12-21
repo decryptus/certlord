@@ -20,7 +20,8 @@ permissions:
   contents: read
 concurrency:
   group: docker-${{ github.ref }}
-  cancel-in-progress: false
+  # Cancel only superseded pull request runs; pushes, tags and releases are never cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   compose:
     strategy:
@@ -33,6 +34,8 @@ jobs:
       CERTLORD_IMAGE: certlord-compose-test:local
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - name: Validate Compose and build image
         run: |
           docker compose config --quiet
@@ -80,6 +83,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           pattern: tested-image-*
