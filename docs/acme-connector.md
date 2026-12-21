@@ -5,8 +5,8 @@ CertLord keeps Certbot as the ACME client. The `certbot-httpreq` adapter uses
 callbacks. The existing plugin names remain `certbot-httpreq:auth` and
 `certbot-httpreq:installer`; the core alone does not replace the Certbot plugin.
 
-The current lifecycle check uses adapter 0.0.24, core 0.2.1 and Certbot 5.8.0.
-CertLord now requires adapter 0.0.24 or newer. This tested combination is not a
+The current lifecycle check uses adapter 0.0.25, core 0.2.2 and Certbot 5.8.0.
+CertLord now requires adapter 0.0.25 or newer. This tested combination is not a
 compatibility claim for every dependency version allowed by inherited metadata.
 
 ## Separate plugin configuration
@@ -104,7 +104,7 @@ including subprocess deadlines and shutdown, is recorded in [testing](testing.md
 
 The `Lifecycle acceptance` workflow exercises installed packages with
 real loopback HTTP, disposable Redis and Vault, Pebble 2.10.1 HTTP-01 validation,
-Certbot 5.8.0 and Auton 1.2.0. The Vault helper connects directly to Vault; no additional storage service is
+Certbot 5.8.0 and Auton/autond 1.3.7. The Vault helper connects directly to Vault; no additional storage service is
 introduced.
 
 The harness explicitly runs production worker cycles in bounded subprocesses.

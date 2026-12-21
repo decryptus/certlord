@@ -10,11 +10,12 @@ configuration migration and new deployment identity/lease keys are documented in
 flowchart TD
     HTTP["DWho / HTTPdis handlers"] --> Service["CertificateService"]
     Service --> Backend["CertificateRuntime"]
-    Workers["Certbot, crawler and deployer threads"] --> Backend
+    Workers["Certbot, crawler, deployer and optional TLS monitor threads"] --> Backend
     Backend --> Storage["Redis / Vault KV v2"]
     Backend --> Checks["DNS / StatusCake / Updown"]
     Workers --> Commands["CommandBuilder"]
     Commands --> Processes["Certbot / Auton subprocesses"]
+    Workers --> Probes["TLS probe subprocesses"]
 ```
 
 ## Responsibilities

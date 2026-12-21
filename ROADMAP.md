@@ -1,6 +1,6 @@
 # CertLord roadmap
 
-Updated: 2026-12-18. Published stable release: 1.3.6.
+Updated: 2026-12-21. Published stable release: 1.3.6.
 
 ## Delivered — 1.3.6
 
@@ -18,8 +18,9 @@ Updated: 2026-12-18. Published stable release: 1.3.6.
   `sha256:90df02d2c70729cffa7c2cee390dbaa89b1fdd535609e94e1aafc95e6dfe100d`
   at publication, with both qualified Linux amd64/arm64 platform images.
   The registry description matches the tagged source.
-- The bilingual installation guide update is tracked in
-  [website PR #63](https://github.com/decryptus/atraxis-site/pull/63).
+- The bilingual installation guides were updated for 1.3.6 in
+  [website PR #63](https://github.com/decryptus/atraxis-site/pull/63)
+  (merged 2026-12-18).
   No live CertLord service deployment was performed. Live AWS/CloudFront
   qualification remains pending.
 
@@ -42,7 +43,7 @@ Updated: 2026-12-18. Published stable release: 1.3.6.
 All four versions are published on PyPI with GitHub releases; see the
 [release notes](docs/release-notes.md). The public Atraxis installation guides
 ([English](https://atraxis.io/certlord.html), [French](https://atraxis.io/certlord-fr.html))
-show 1.3.5.
+showed 1.3.5 until the 1.3.6 update.
 Live AWS/CloudFront qualification remains pending.
 
 ## Delivered — 1.3.1
