@@ -1,7 +1,7 @@
 certbot-httpreq>=0.0.25
 dnspython>=2.9.2
 dwho>=0.3.70
-httpdis>=0.7.2
+httpdis>=0.8.1
 hvac>=2.4.0
 pycurl>=7.48.0
 pyOpenSSL>=26.4.0
