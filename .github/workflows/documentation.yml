@@ -41,3 +41,4 @@ jobs:
           name: certlord-documentation-captures
           path: /tmp/certlord-captures
           if-no-files-found: error
+          retention-days: 7
