@@ -51,8 +51,8 @@ Real client capture with synthetic demonstration data; this is not deployment ev
 - Default configuration: `/etc/certlord/certlord.yml`
 - Service user and group: `certlord`
 
-Requires Python 3.11+ on POSIX; CI validates Python 3.11 and 3.12.
-Newer interpreters are not yet validated. Install the Python package with `python -m pip install .`.
+Requires Python 3.11+ on POSIX; CI validates Python 3.11, 3.12 and 3.14.
+Other interpreters are not yet validated. Install the Python package with `python -m pip install .`.
 System configuration and external services must also be provisioned. The
 Debian 12 package includes an isolated Python environment and the service account;
 follow the installation guide before enabling the service.

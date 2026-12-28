@@ -10,7 +10,7 @@ disposable services for evaluation. Contributors can run the existing automated
 
 ## 1. Install the published client/package
 
-With Python 3.11 or 3.12 on POSIX:
+With Python 3.11, 3.12 or 3.14 on POSIX:
 
 ```sh
 python -m venv .venv-certlord

@@ -1,6 +1,6 @@
 # Testing and supported scope
 
-Use Python 3.11 or 3.12 on POSIX with the dependencies installed. The test runner
+Use Python 3.11, 3.12 or 3.14 on POSIX with the dependencies installed. The test runner
 is unittest. Collection parity is checked before executing both discovery roots:
 
 ```sh
@@ -17,7 +17,7 @@ suite has 24 cases, including one intentional skip for a pytest-only helper
 scenario. The project suites themselves use unittest. Empty, incomplete or duplicate
 collection must fail. Transport tests require permission to bind local sockets.
 
-CI covers Python 3.11/3.12 with minimum and latest dependency resolution, builds
+CI covers Python 3.11/3.12/3.14 with minimum and latest dependency resolution, builds
 source/wheel packages and reruns suites against the installed wheel outside the
 checkout. See `.github/workflows/tests.yml` and `constraints-minimum.txt`.
 
