@@ -55,7 +55,7 @@ python -m build
 Build dependencies (including PyYAML, needed to read `setup.yml`) are declared
 in `pyproject.toml`. Direct dependency floors match the tested baseline in `constraints-minimum.txt`.
 CI exercises both that baseline and the latest resolvable dependencies.
-The shared-library baseline is DWho 0.3.70 (including the Textual extra),
+The shared-library baseline is DWho 0.3.71 (including the Textual extra),
 HTTPdis 0.8.1 and Sonicprobe 0.3.68; the latest environment also exercises
 HTTPdis 0.8.1. Keep extras and active minimum constraints aligned when adopting
 new stable versions. Existing capture manifests retain the versions that produced

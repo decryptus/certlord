@@ -2,7 +2,7 @@
 
 | Component | Current tested contract | Limit |
 | --- | --- | --- |
-| DWho 0.3.70 | Module lifecycle, Redis adapter and worker integration | One authoritative Redis, one active lifecycle daemon |
+| DWho 0.3.71 | Module lifecycle, Redis adapter and worker integration | One authoritative Redis, one active lifecycle daemon |
 | HTTPdis 0.8.1 | Actual HTTP authentication, parsing and selected JSON error/status contracts | No exhaustive protocol/security conformance claim |
 | Sonicprobe 0.3.68 | Validation, lock behavior and sanitized rejected-value logging | Selected tests do not prove every dependency log is secret-free |
 | Auton/autond 1.3.7 | Real job deployment, failure/recovery, optional matching run/status UID receipts | Default command mode has no confirmed receipt; no remote exactly-once guarantee |
