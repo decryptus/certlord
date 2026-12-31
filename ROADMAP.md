@@ -7,7 +7,9 @@ Updated: 2026-12-29. Published stable release: 1.3.6.
 - Shared-library floors raised after 1.3.6: Sonicprobe 0.3.68
   ([PR #94](https://github.com/decryptus/certlord/pull/94)), HTTPdis 0.8.1
   ([PR #95](https://github.com/decryptus/certlord/pull/95)) and DWho 0.3.71
-  ([PR #99](https://github.com/decryptus/certlord/pull/99)) in `requirements.txt`
+  ([PR #99](https://github.com/decryptus/certlord/pull/99)), then aligned to
+  Sonicprobe 0.3.69, HTTPdis 0.8.2 and DWho 0.3.72
+  ([PR #100](https://github.com/decryptus/certlord/pull/100)) in `requirements.txt`
   and the tested `constraints-minimum.txt` baseline. No package, image or website
   publication is implied; the next release needs its own version and delivery checks.
 
