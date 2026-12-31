@@ -1,6 +1,6 @@
 # CertLord roadmap
 
-Updated: 2026-12-22. Published stable release: 1.3.6.
+Updated: 2026-12-29. Published stable release: 1.3.6.
 
 ## On main — not yet released
 
