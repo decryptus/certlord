@@ -31,3 +31,4 @@ jobs:
         with:
           name: textual-captures
           path: /tmp/textual-captures
+          retention-days: 7
