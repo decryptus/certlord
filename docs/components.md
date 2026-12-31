@@ -38,7 +38,7 @@ explicitly configured plugin or hook variables.
 ## Current compatibility and unresolved risks
 
 Direct dependency floors now match the exercised local baseline; CI tests pinned
-floors and latest resolution on Python 3.11/3.12. See `constraints-minimum.txt`.
+floors and latest resolution on Python 3.11/3.12/3.14. See `constraints-minimum.txt`.
 real ACME issuance, Vault KV v2 persistence/CAS, Auton deployment, API restart and
 lease-owner exclusion are now exercised by the lifecycle workflow.
 

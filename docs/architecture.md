@@ -130,8 +130,8 @@ interruptible. Runtime stop signals every worker first, then joins threads withi
 one `worker_stop_timeout` budget (default 10 seconds). Threads still blocked in
 external I/O are reported; this does not forcibly terminate Python threads or
 prove bounded provider/DNS/Redis calls. Subprocess creation itself is not bounded.
-These process-control APIs target the tested Python 3.11/3.12 POSIX environments;
-package metadata requires Python 3.11 or newer; later interpreters remain unvalidated.
+These process-control APIs target the tested Python 3.11/3.12/3.14 POSIX environments;
+package metadata requires Python 3.11 or newer; other interpreters remain unvalidated.
 
 An interrupted issuance keeps its pending entry without incrementing retries;
 a command timeout consumes a retry. Interrupted/failed deployment is not

@@ -32,6 +32,9 @@ even when the connection is made to an IP. SAN matching is required; legacy
 Common Name fallback is disabled. There is no insecure/skip-verification option.
 Omit `ca_file` for system trust roots; a private trust bundle must be an existing
 absolute file path readable by the service account. Restart to apply configuration.
+On Python 3.13 and newer, the standard library also enables OpenSSL's strict X.509
+checks: a private CA must carry key usage and key identifier extensions, and leaf
+certificates an authority key identifier, or verification fails.
 
 An absent target preserves the existing command-success acknowledgement and does
 not create a verified result. This check is optional and supports one destination. Adding
