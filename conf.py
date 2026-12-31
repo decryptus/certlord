@@ -11,6 +11,8 @@ master_doc = "index"
 language = "en"
 exclude_patterns = ["docs/_build", "docs/index.rst", "**/AGENTS.md"]
 html_theme = "alabaster"
+html_logo = "assets/brand/svg/logo-horizontal.svg"
+html_favicon = "assets/brand/favicon/favicon.ico"
 myst_heading_anchors = 4
 include_patterns = ["index.rst", "docs/**", "MIGRATION.md"]
 extensions.append("sphinxcontrib.mermaid")

@@ -41,7 +41,8 @@ These are maintainer requirements.
   legacy-interpreter execution or integration/system acceptance tests.
 
 Current project runner: `unittest` for `tests` and `tests/contracts`. CI helper tests use
-`unittest` in `.github/tests`.
+`unittest` in `.github/tests`. Textual terminal tests use `unittest` in `textual_tests`
+(`.github/workflows/textual.yml`).
 
 ## Separate user and contributor documentation
 
